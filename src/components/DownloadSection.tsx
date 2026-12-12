@@ -9,10 +9,11 @@ import {
 } from 'lucide-react';
 import {
   ALL_RELEASES_URL,
+  APP_VERSION,
   Locale,
   PACKAGES,
   PackageOption,
-  RELEASES_URL,
+  RELEASE_URL,
   REPO_URL,
   UI_COPY,
 } from '../data/content';
@@ -49,6 +50,22 @@ export function DownloadSection({ locale }: DownloadSectionProps) {
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
+            <a
+              href={RELEASE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={
+                locale === 'es'
+                  ? `Ver las notas de la versión v${APP_VERSION}`
+                  : `View v${APP_VERSION} release notes`
+              }
+              className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#3574f0]/25 bg-[#3574f0]/10 px-3 py-1 transition-colors hover:border-[#3574f0]/60 hover:bg-[#3574f0]/15"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#6ca4ff]" />
+              <span className="font-mono text-xs font-semibold text-[#6ca4ff]">
+                v{APP_VERSION}
+              </span>
+            </a>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white text-balance">
               {UI_COPY.downloads.heading[locale]}
             </h2>
@@ -72,6 +89,7 @@ export function DownloadSection({ locale }: DownloadSectionProps) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           {PACKAGES.map((pkg) => {
             const isSelected = pkg.id === selectedId;
+            const downloadUrl = `${REPO_URL}/releases/download/v${APP_VERSION}/${pkg.fileName}`;
             return (
               <div
                 key={pkg.id}
@@ -102,9 +120,8 @@ export function DownloadSection({ locale }: DownloadSectionProps) {
 
                 <div className="relative z-10 mt-6 pt-5 border-t border-white/[0.08]">
                   <a
-                    href={RELEASES_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={downloadUrl}
+                    download={pkg.fileName}
                     onClick={(e) => e.stopPropagation()}
                     className={`w-full inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3574f0] ${
                       isSelected
