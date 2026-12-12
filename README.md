@@ -1,11 +1,91 @@
-<div align="center">
+# Open With Code
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+**Open With Code** es un lanzador rápido de proyectos para Linux orientado al teclado. Permite explorar carpetas raíz configuradas, filtrar repositorios por nombre y abrirlos al instante en tu editor de código, emulador de terminal o explorador de archivos favorito.
 
-  <h1>Built with AI Studio</h2>
+- Repositorio: <https://github.com/cristian-encarnacion/open_with_code>
+- Descargas (GitHub Releases): <https://github.com/cristian-encarnacion/open_with_code/releases/latest>
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+---
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Instalación en Linux
 
-</div>
+Los binarios compilados se distribuyen en **GitHub Releases** en tres formatos nativos:
+
+### Debian / Ubuntu / Pop!_OS / Linux Mint (`.deb`)
+
+```bash
+sudo apt install ./open-with-code_*.deb
+```
+
+### Fedora / RHEL / AlmaLinux / openSUSE (`.rpm`)
+
+```bash
+# Fedora / RHEL
+sudo dnf install ./open-with-code-*.rpm
+
+# openSUSE
+sudo zypper install ./open-with-code-*.rpm
+```
+
+### Portable para cualquier distribución Linux (`.AppImage`)
+
+```bash
+chmod +x OpenWithCode-*.AppImage
+./OpenWithCode-*.AppImage
+```
+
+---
+
+## Atajos de teclado del lanzador
+
+| Atajo | Acción |
+| :--- | :--- |
+| `↑` / `↓` | Navegar entre los proyectos filtrados |
+| `Enter` | Ejecutar la acción configurada en Ajustes (Editor, Terminal o Explorador) |
+| `Ctrl + Enter` | Abrir el proyecto directamente en la terminal preferida |
+| `Doble clic` | Abrir el proyecto en el editor preferido |
+| `Esc` | Ocultar la ventana del lanzador |
+
+---
+
+## Configuración de Editores y Terminales CLI
+
+Desde el Gestor (**Editores** / **Terminales**) puedes registrar cualquier comando CLI indicando sus argumentos uno por línea y usando `{path}` como marcador para la ruta del proyecto.
+
+### Ejemplos de editores
+
+- **VS Code** (incluido): `code --new-window {path}`
+- **Zed**: `zed --new-window {path}`
+
+### Ejemplos de terminales
+
+- **Ptyxis** (incluida): `ptyxis -d {path} --new-window`
+- **Alacritty**: `alacritty --working-directory {path}`
+
+---
+
+## Temas Islands y temas JSON personalizados
+
+Open With Code incluye tres apariencias integradas (**Sistema**, **Islands Light** e **Islands Dark**) y permite importar temas personalizados en formato `.json` desde la pestaña **Themes**:
+
+```json
+{
+  "id": "cobalto-noche",
+  "nombre": "Cobalto Noche",
+  "tokens": {
+    "--bg": "#2b2d30",
+    "--surface-island": "#1e1f22",
+    "--fg": "#dfe1e5",
+    "--accent-strong": "#3574f0"
+  }
+}
+```
+
+- El campo `id` admite letras, números, guiones y guiones bajos.
+- Cada token debe ser un color hexadecimal válido (hasta 24 colores por archivo).
+
+---
+
+## Respaldo portable (`JSON v1`)
+
+Desde la sección **Datos** puedes exportar e importar toda tu biblioteca (carpetas raíz, proyectos, editores, terminales, ajustes y temas) en un solo archivo `JSON v1` validado. Open With Code nunca modifica archivos dentro de tus repositorios.
