@@ -66,7 +66,7 @@ export interface DocChapter {
 export const SCREENSHOTS: ScreenshotItem[] = [
   {
     id: 'launcher',
-    src: './assets/aistudio/image_0c48f5ff.png',
+    src: './captures/0.png',
     label: { es: 'Lanzador', en: 'Launcher' },
     title: {
       es: 'Lanzador inmediato orientado al teclado',
@@ -91,7 +91,7 @@ export const SCREENSHOTS: ScreenshotItem[] = [
   },
   {
     id: 'folders',
-    src: './assets/aistudio/image_96c5f76f.png',
+    src: './captures/1.png',
     label: { es: 'Carpetas', en: 'Folders' },
     title: {
       es: 'Gestión limpia de carpetas raíz y proyectos',
@@ -116,7 +116,7 @@ export const SCREENSHOTS: ScreenshotItem[] = [
   },
   {
     id: 'editors',
-    src: './assets/aistudio/image_c453c477.png',
+    src: './captures/2.png',
     label: { es: 'Editores', en: 'Editors' },
     title: {
       es: 'Cualquier editor CLI con argumentos propios',
@@ -141,7 +141,7 @@ export const SCREENSHOTS: ScreenshotItem[] = [
   },
   {
     id: 'terminals',
-    src: './assets/aistudio/image_27755a99.png',
+    src: './captures/3.png',
     label: { es: 'Terminales', en: 'Terminals' },
     title: {
       es: 'Tu terminal favorita abierta en la ruta exacta',
@@ -166,7 +166,7 @@ export const SCREENSHOTS: ScreenshotItem[] = [
   },
   {
     id: 'settings',
-    src: './assets/aistudio/image_59021de2.png',
+    src: './captures/4.png',
     label: { es: 'Ajustes', en: 'Settings' },
     title: {
       es: 'Comportamiento, idioma y acción de Enter a tu medida',
@@ -191,7 +191,7 @@ export const SCREENSHOTS: ScreenshotItem[] = [
   },
   {
     id: 'data',
-    src: './assets/aistudio/image_417b90a2.png',
+    src: './captures/5.png',
     label: { es: 'Datos', en: 'Data' },
     title: {
       es: 'Respaldo portable en un único archivo JSON v1',
@@ -216,7 +216,7 @@ export const SCREENSHOTS: ScreenshotItem[] = [
   },
   {
     id: 'themes',
-    src: './assets/aistudio/image_3b92bbc4.png',
+    src: './captures/6.png',
     label: { es: 'Themes', en: 'Themes' },
     title: {
       es: 'Sistema de temas Islands con tokens CSS en JSON',

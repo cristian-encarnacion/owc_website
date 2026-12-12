@@ -157,7 +157,7 @@ export function LauncherSimulator({ locale }: LauncherSimulatorProps) {
           <div className="bg-[#0d0f14] p-3">
             {!imgError ? (
               <img
-                src="./assets/aistudio/image_0c48f5ff.png"
+                src="./captures/0.png"
                 alt={
                   locale === 'es'
                     ? 'Ventana principal del lanzador Open With Code en Linux'
