@@ -7,6 +7,23 @@
 
 ---
 
+## Desarrollo local
+
+Este repositorio contiene únicamente la landing page de Open With Code (React + TypeScript + Vite + Tailwind CSS). El lanzador de escritorio vive en el repositorio principal. La versión se mantiene alineada con la app (**0.2.0**).
+
+Requisitos: Node.js 22+ y pnpm.
+
+```bash
+pnpm install
+pnpm dev      # http://localhost:3000
+pnpm lint
+pnpm build    # genera dist/
+```
+
+El workflow `.github/workflows/deploy.yml` publica `dist/` en GitHub Pages al hacer push a `main`.
+
+---
+
 ## Instalación en Linux
 
 Los binarios compilados se distribuyen en **GitHub Releases** en tres formatos nativos:

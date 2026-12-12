@@ -2,5 +2,5 @@
   "name": "Open With Code",
   "description": "Lanzador rápido de proyectos para Linux. Abre repositorios en tu editor o terminal favorita desde el teclado. Paquetes .deb, .rpm y .AppImage.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }
