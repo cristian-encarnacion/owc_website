@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight, Monitor } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Maximize2, Monitor } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Locale, SCREENSHOTS, UI_COPY } from '../data/content';
+import { ImageLightbox } from './ImageLightbox';
 
 interface ScreenshotTourProps {
   locale: Locale;
@@ -10,6 +11,7 @@ interface ScreenshotTourProps {
 export function ScreenshotTour({ locale }: ScreenshotTourProps) {
   const [activeIndex, setActiveIndex] = useState(1);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const current = SCREENSHOTS[activeIndex] ?? SCREENSHOTS[0];
 
@@ -100,15 +102,28 @@ export function ScreenshotTour({ locale }: ScreenshotTourProps) {
                     className="w-full flex items-center justify-center"
                   >
                     {!failedImages[current.id] ? (
-                      <img
-                        src={current.src}
-                        alt={current.title[locale]}
-                        referrerPolicy="no-referrer"
-                        onError={() =>
-                          setFailedImages((prev) => ({ ...prev, [current.id]: true }))
-                        }
-                        className="w-full max-h-[500px] object-contain"
-                      />
+                      <button
+                        type="button"
+                        onClick={() => setLightboxOpen(true)}
+                        aria-label={`${current.title[locale]} — ${
+                          locale === 'es' ? 'ampliar imagen' : 'enlarge image'
+                        }`}
+                        className="group relative flex w-full cursor-zoom-in items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3574f0]"
+                      >
+                        <img
+                          src={current.src}
+                          alt={current.title[locale]}
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setFailedImages((prev) => ({ ...prev, [current.id]: true }))
+                          }
+                          className="w-full max-h-[500px] object-contain"
+                        />
+                        <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#0d0f14]/85 px-2.5 py-1.5 text-xs font-medium text-white opacity-0 backdrop-blur-md transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
+                          <Maximize2 className="h-3.5 w-3.5" />
+                          {locale === 'es' ? 'Ampliar' : 'Enlarge'}
+                        </span>
+                      </button>
                     ) : (
                       <div className="flex flex-col items-center justify-center p-10 text-center">
                         <Monitor className="h-10 w-10 text-[#3574f0] mb-3" />
@@ -150,6 +165,23 @@ export function ScreenshotTour({ locale }: ScreenshotTourProps) {
           </div>
         </div>
       </div>
+
+      <ImageLightbox
+        open={lightboxOpen}
+        src={current.src}
+        alt={current.title[locale]}
+        caption={
+          <>
+            <span className="font-mono text-xs text-[#5b96ff]">
+              {String(activeIndex + 1).padStart(2, '0')} · {current.label[locale]}
+            </span>
+            <span className="mt-1 block text-white">{current.title[locale]}</span>
+          </>
+        }
+        onClose={() => setLightboxOpen(false)}
+        onPrev={handlePrev}
+        onNext={handleNext}
+      />
     </section>
   );
 }

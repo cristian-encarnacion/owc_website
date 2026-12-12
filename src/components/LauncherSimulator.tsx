@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { DEMO_PROJECTS, DemoProject, Locale } from '../data/content';
 import { AppIcon } from './AppIcon';
+import { LauncherScreenshot } from './LauncherScreenshot';
 
 interface LauncherSimulatorProps {
   locale: Locale;
@@ -24,7 +25,6 @@ export function LauncherSimulator({ locale }: LauncherSimulatorProps) {
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
   const [enterAction, setEnterAction] = useState<EnterAction>('editor');
   const [lastCommand, setLastCommand] = useState<string | null>(null);
-  const [imgError, setImgError] = useState(false);
 
   const rootFolders = useMemo(
     () => Array.from(new Set(DEMO_PROJECTS.map((p) => p.rootFolder))),
@@ -154,26 +154,7 @@ export function LauncherSimulator({ locale }: LauncherSimulatorProps) {
         </div>
 
         {viewMode === 'screenshot' ? (
-          <div className="bg-[#0d0f14] p-3">
-            {!imgError ? (
-              <img
-                src="./captures/0.png"
-                alt={
-                  locale === 'es'
-                    ? 'Ventana principal del lanzador Open With Code en Linux'
-                    : 'Open With Code main launcher window on Linux'
-                }
-                referrerPolicy="no-referrer"
-                onError={() => setImgError(true)}
-                className="w-full rounded-lg border border-white/[0.07] object-cover"
-              />
-            ) : (
-              <div className="flex aspect-[4/3] w-full flex-col items-center justify-center rounded-lg border border-white/10 bg-[#16181f] p-6 text-center">
-                <AppIcon className="h-10 w-10 mb-2" />
-                <p className="text-sm font-medium text-[#dfe1e5]">Open With Code</p>
-              </div>
-            )}
-          </div>
+          <LauncherScreenshot locale={locale} />
         ) : (
           <div className="p-4 sm:p-5 space-y-3.5 bg-[#16181f]/90">
             {/* Search and Root Filter Row */}
