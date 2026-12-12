@@ -26,29 +26,29 @@ El workflow `.github/workflows/deploy.yml` publica `dist/` en GitHub Pages al ha
 
 ## Instalación en Linux
 
-Los binarios compilados se distribuyen en **GitHub Releases** en tres formatos nativos:
+Los binarios compilados de la versión **[v0.2.0](https://github.com/cristian-encarnacion/open_with_code/releases/tag/v0.2.0)** se distribuyen en **GitHub Releases** en tres formatos nativos:
 
 ### Debian / Ubuntu / Pop!_OS / Linux Mint (`.deb`)
 
 ```bash
-sudo apt install ./open-with-code_*.deb
+sudo apt install ./Open.With.Code_0.2.0_amd64.deb
 ```
 
 ### Fedora / RHEL / AlmaLinux / openSUSE (`.rpm`)
 
 ```bash
 # Fedora / RHEL
-sudo dnf install ./open-with-code-*.rpm
+sudo dnf install ./Open.With.Code-0.2.0-1.x86_64.rpm
 
 # openSUSE
-sudo zypper install ./open-with-code-*.rpm
+sudo zypper install ./Open.With.Code-0.2.0-1.x86_64.rpm
 ```
 
 ### Portable para cualquier distribución Linux (`.AppImage`)
 
 ```bash
-chmod +x OpenWithCode-*.AppImage
-./OpenWithCode-*.AppImage
+chmod +x Open.With.Code_0.2.0_amd64.AppImage
+./Open.With.Code_0.2.0_amd64.AppImage
 ```
 
 ---

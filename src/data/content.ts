@@ -1,7 +1,8 @@
 export type Locale = 'es' | 'en';
 
 export const REPO_URL = 'https://github.com/cristian-encarnacion/open_with_code';
-export const RELEASES_URL = `${REPO_URL}/releases/latest`;
+export const APP_VERSION = '0.2.0';
+export const RELEASE_URL = `${REPO_URL}/releases/tag/v${APP_VERSION}`;
 export const ALL_RELEASES_URL = `${REPO_URL}/releases`;
 
 export interface ScreenshotItem {
@@ -25,6 +26,7 @@ export interface DemoProject {
 export interface PackageOption {
   id: 'deb' | 'rpm' | 'appimage';
   ext: string;
+  fileName: string;
   distros: Record<Locale, string>;
   summary: Record<Locale, string>;
   installCommand: string;
@@ -322,6 +324,7 @@ export const PACKAGES: PackageOption[] = [
   {
     id: 'deb',
     ext: '.deb',
+    fileName: `Open.With.Code_${APP_VERSION}_amd64.deb`,
     distros: {
       es: 'Debian · Ubuntu · Pop!_OS · Linux Mint',
       en: 'Debian · Ubuntu · Pop!_OS · Linux Mint',
@@ -330,7 +333,7 @@ export const PACKAGES: PackageOption[] = [
       es: 'Paquete nativo para distribuciones basadas en Debian y APT. Se integra con tu lanzador de escritorio y menú de aplicaciones.',
       en: 'Native package for Debian and APT-based distributions. Integrates cleanly with your desktop application menu.',
     },
-    installCommand: 'sudo apt install ./open-with-code_*.deb',
+    installCommand: `sudo apt install ./Open.With.Code_${APP_VERSION}_amd64.deb`,
     verifyHint: {
       es: 'Descarga el archivo .deb desde GitHub Releases y ejecuta en la carpeta de descargas.',
       en: 'Download the .deb asset from GitHub Releases and run in your downloads folder.',
@@ -343,6 +346,7 @@ export const PACKAGES: PackageOption[] = [
   {
     id: 'rpm',
     ext: '.rpm',
+    fileName: `Open.With.Code-${APP_VERSION}-1.x86_64.rpm`,
     distros: {
       es: 'Fedora · RHEL · AlmaLinux · openSUSE',
       en: 'Fedora · RHEL · AlmaLinux · openSUSE',
@@ -351,10 +355,10 @@ export const PACKAGES: PackageOption[] = [
       es: 'Paquete RPM listo para instalar con DNF o Zypper en estaciones de trabajo Fedora y derivados Enterprise Linux.',
       en: 'RPM package ready to install with DNF or Zypper on Fedora workstations and Enterprise Linux derivatives.',
     },
-    installCommand: 'sudo dnf install ./open-with-code-*.rpm',
+    installCommand: `sudo dnf install ./Open.With.Code-${APP_VERSION}-1.x86_64.rpm`,
     verifyHint: {
-      es: 'En openSUSE puedes usar sudo zypper install ./open-with-code-*.rpm.',
-      en: 'On openSUSE you can use sudo zypper install ./open-with-code-*.rpm.',
+      es: `En openSUSE puedes usar sudo zypper install ./Open.With.Code-${APP_VERSION}-1.x86_64.rpm.`,
+      en: `On openSUSE you can use sudo zypper install ./Open.With.Code-${APP_VERSION}-1.x86_64.rpm.`,
     },
     ctaLabel: {
       es: 'Descargar paquete .rpm',
@@ -364,6 +368,7 @@ export const PACKAGES: PackageOption[] = [
   {
     id: 'appimage',
     ext: '.AppImage',
+    fileName: `Open.With.Code_${APP_VERSION}_amd64.AppImage`,
     distros: {
       es: 'Arch · NixOS · Void · Cualquier Linux x86_64',
       en: 'Arch · NixOS · Void · Any Linux x86_64',
@@ -372,7 +377,7 @@ export const PACKAGES: PackageOption[] = [
       es: 'Binario portátil autocontenido sin instalación ni dependencias del sistema. Solo otorga permisos de ejecución y ábrelo.',
       en: 'Self-contained portable binary with zero system dependencies. Just mark it executable and launch.',
     },
-    installCommand: 'chmod +x OpenWithCode-*.AppImage && ./OpenWithCode-*.AppImage',
+    installCommand: `chmod +x Open.With.Code_${APP_VERSION}_amd64.AppImage && ./Open.With.Code_${APP_VERSION}_amd64.AppImage`,
     verifyHint: {
       es: 'Ideal si usas Arch Linux, Manjaro o quieres probarlo sin instalar paquetes.',
       en: 'Ideal for Arch Linux, Manjaro, or trying the launcher without system-wide installation.',
@@ -398,7 +403,7 @@ export const DOCUMENTATION_CHAPTERS: DocChapter[] = [
         {
           heading: '1. Descarga e instala tu paquete desde GitHub Releases',
           body: 'Elige .deb para Debian/Ubuntu, .rpm para Fedora/openSUSE o .AppImage si prefieres ejecución portátil sin instalación.',
-          code: '# Debian / Ubuntu\nsudo apt install ./open-with-code_*.deb\n\n# Fedora / RHEL\nsudo dnf install ./open-with-code-*.rpm\n\n# Universal AppImage\nchmod +x OpenWithCode-*.AppImage && ./OpenWithCode-*.AppImage',
+          code: `# Debian / Ubuntu\nsudo apt install ./Open.With.Code_${APP_VERSION}_amd64.deb\n\n# Fedora / RHEL\nsudo dnf install ./Open.With.Code-${APP_VERSION}-1.x86_64.rpm\n\n# Universal AppImage\nchmod +x Open.With.Code_${APP_VERSION}_amd64.AppImage && ./Open.With.Code_${APP_VERSION}_amd64.AppImage`,
         },
         {
           heading: '2. Registra una carpeta raíz en el Gestor',
@@ -413,7 +418,7 @@ export const DOCUMENTATION_CHAPTERS: DocChapter[] = [
         {
           heading: '1. Download and install from GitHub Releases',
           body: 'Pick .deb for Debian/Ubuntu, .rpm for Fedora/openSUSE, or .AppImage if you want a portable binary without system installation.',
-          code: '# Debian / Ubuntu\nsudo apt install ./open-with-code_*.deb\n\n# Fedora / RHEL\nsudo dnf install ./open-with-code-*.rpm\n\n# Universal AppImage\nchmod +x OpenWithCode-*.AppImage && ./OpenWithCode-*.AppImage',
+          code: `# Debian / Ubuntu\nsudo apt install ./Open.With.Code_${APP_VERSION}_amd64.deb\n\n# Fedora / RHEL\nsudo dnf install ./Open.With.Code-${APP_VERSION}-1.x86_64.rpm\n\n# Universal AppImage\nchmod +x Open.With.Code_${APP_VERSION}_amd64.AppImage && ./Open.With.Code_${APP_VERSION}_amd64.AppImage`,
         },
         {
           heading: '2. Register a root folder in the Manager',
